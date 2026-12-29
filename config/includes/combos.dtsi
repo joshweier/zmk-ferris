@@ -1,10 +1,11 @@
 #define COMBO_TIMEOUT 45
 #define COMBO_TIMEOUT_FAST 30
 #define COMBO_TIMEOUT_SLOW 100
-#define COMBO_TIMEOUT_ENTER 35
+#define COMBO_TIMEOUT_ENTER 25
 #define COMBO_PRIOR_IDLE 150
 #define COMBO_PRIOR_IDLE_FAST 100
 #define COMBO_PRIOR_IDLE_SLOW 250
+#define COMBO_PRIOR_IDLE_ENTER 200
 
 / {
 
@@ -128,12 +129,14 @@
 		// Enter is the costliest misfire, so it gets a tighter window than the
 		// other combos plus an idle guard: it can't fire mid-word when a finger
 		// resting on J or K gets dragged along. If a deliberate Enter straight
-		// after the last letter types "jk" instead, lower the idle guard.
+		// after the last letter types "jk" instead, lower the idle guard; if it does so
+		// even after a pause, widen the window.
 		combo_enter_right {
                     timeout-ms = <COMBO_TIMEOUT_ENTER>;
                     key-positions = <16 17>;
                     bindings = <&kp ENTER>;
-                    require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+                    layers = <0 2>;    // not nav: J/K are Down/Up there, and rolling them sent Enter
+                    require-prior-idle-ms = <COMBO_PRIOR_IDLE_ENTER>;
                 };
 
                 combo_backspace {
