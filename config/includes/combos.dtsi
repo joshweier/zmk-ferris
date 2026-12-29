@@ -1,6 +1,7 @@
 #define COMBO_TIMEOUT 45
 #define COMBO_TIMEOUT_FAST 30
 #define COMBO_TIMEOUT_SLOW 100
+#define COMBO_TIMEOUT_ENTER 35
 #define COMBO_PRIOR_IDLE 150
 #define COMBO_PRIOR_IDLE_FAST 100
 #define COMBO_PRIOR_IDLE_SLOW 250
@@ -31,7 +32,7 @@
 		combo_grave {
                     timeout-ms = <COMBO_TIMEOUT>;
                     key-positions = <11 21>;
-                    bindings = <&kp APOS>;
+                    bindings = <&kp GRAVE>;
                     require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
                 };
 
@@ -89,6 +90,7 @@
                     timeout-ms = <COMBO_TIMEOUT_SLOW>;
                     key-positions = <0 1>;
                     bindings = <&kp APOS>;
+                    layers = <0>;      // base only: a fast "12" on the num layer stays digits
                     require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
                 };
 
@@ -123,10 +125,15 @@
 		// Right hand
 		// 
 
+		// Enter is the costliest misfire, so it gets a tighter window than the
+		// other combos plus an idle guard: it can't fire mid-word when a finger
+		// resting on J or K gets dragged along. If a deliberate Enter straight
+		// after the last letter types "jk" instead, lower the idle guard.
 		combo_enter_right {
-                    timeout-ms = <COMBO_TIMEOUT>;
+                    timeout-ms = <COMBO_TIMEOUT_ENTER>;
                     key-positions = <16 17>;
                     bindings = <&kp ENTER>;
+                    require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
                 };
 
                 combo_backspace {
@@ -141,6 +148,14 @@
                     key-positions = <7 8>;
                     bindings = <&kp DEL>;
                     require-prior-idle-ms = <COMBO_PRIOR_IDLE_SLOW>;
+                };
+
+                // Semicolon (shift gives colon): P + the home pinky key below it.
+                combo_semi {
+                    timeout-ms = <COMBO_TIMEOUT>;
+                    key-positions = <9 19>;
+                    bindings = <&kp SEMI>;
+                    require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
                 };
 
                 combo_caret {
